@@ -9,10 +9,9 @@
     <meta content="" name="description">
     <meta content="" name="keywords">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="{{ asset('frontend/css/style.css') }}" rel="stylesheet">
-    <link href="{{ asset('frontend/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('frontend/css/owl.carousel.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('frontend/assets/css/auth.css') }}" rel="stylesheet">
+    <link href="{{ asset('frontend/assets/css/style.css') }}" rel="stylesheet">
+    {{-- <script src="{{ asset('admin/assets/vendor/sweet-alert/sweetalert2@11.js') }}"></script> --}}
+
 </head>
 <style>
 
@@ -52,13 +51,10 @@
 
     </div>
 
-    <script src="{{ asset('frontend/js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('frontend/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('frontend/js/popper.min.js') }}"></script>
-    <script src="{{ asset('frontend/js/jquery-3.3.1.min.js') }}"></script>
-    <script src="{{ asset('frontend/js/main.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/auth.js') }}"></script>
-</body>
 
+
+
+    <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
+</body>
 
 </html>

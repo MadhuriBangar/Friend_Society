@@ -1,5 +1,5 @@
 @extends('frontend.layout.layout')
-@section('title', 'Friend Society')
+@section('title', 'Logic Partners')
 @section('login')
     <div class="container">
         <div class="forms-container">
@@ -27,7 +27,7 @@
             <div class="panel left-panel">
                 <div class="content">
                     <h3>Forgot your password?</h3>
-                    <p class="text-black">
+                    <p>
                         Forgot your password? No problem. Just let us know your email address and we will email you a
                         password reset link that will allow you to choose a new one.
                     </p>
