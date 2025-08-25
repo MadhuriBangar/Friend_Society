@@ -33,8 +33,7 @@ Route::get('admin/dashboard', [AdminController::class, 'index'])->name('admin.da
 
 
 Route::prefix('permissions')->group(function() {
-        Route::get('/', [PermissionController::class, 'index'])->name('permis
-        sion.list')->middleware('permission:view permission');
+        Route::get('/', [PermissionController::class, 'index'])->name('permission.list')->middleware('permission:view permission');
         Route::get('/create', [PermissionController::class, 'create'])->name('permission.create')->middleware('permission:create permission');
         Route::post('/', [PermissionController::class, 'store'])->name('permission.store');
         Route::get('/{id}/edit', [PermissionController::class, 'edit'])->name('permission.edit')->middleware('permission:edit permission');
