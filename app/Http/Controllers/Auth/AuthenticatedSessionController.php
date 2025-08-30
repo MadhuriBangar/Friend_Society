@@ -16,20 +16,32 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login');
+        return view('index');
     }
 
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.dashboard', absolute: false));
+        $user = $request->user();
+
+        if (!$user) {
+            return redirect()->route('login')->withErrors(['login' => 'Authentication failed.']);
+        }
+
+        $roles = $user->getRoleNames();
+
+        if ($roles->contains('admin') || $roles->contains('super-admin')) {
+            return redirect()->route('admin.dashboard'); 
+        }
+
+        return redirect()->route('member'); 
     }
+
 
     /**
      * Destroy an authenticated session.

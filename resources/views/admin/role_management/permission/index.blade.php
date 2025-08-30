@@ -2,7 +2,7 @@
 
 @section('title', 'Permissions')
 @section('admin')
-@section('pagetitle', __('messages.Permission List'))
+@section('pagetitle', 'Permission List')
 
 <div class="container mt-5">
     <div class="row">
@@ -12,7 +12,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">Permissions</h4>
                     <a href="{{ route('permission.create') }}" class="btn btn-primary btn-sm">
-                        {{ __('messages.Create New') }}
+                        Create New
                     </a>
                 </div>
 
@@ -22,7 +22,7 @@
                             <tr>
                                 <th>ID</th>
                                 <th>Permission Name</th>
-                                <th>Created At</th>
+
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -31,20 +31,14 @@
                                 <tr>
                                     <td>{{ $key + 1 }}</td>
                                     <td>{{ $permission->name }}</td>
-                                    <td>{{ $permission->created_at->format('d M Y') }}</td>
+
                                     <td>
                                         <a href="{{ route('permission.edit', $permission->id) }}"
-                                            class="btn btn-warning btn-sm">Edit</a>
+                                            class="btn btn-warning btn-sm"><i class="bi bi-pencil-square"></i></a>
 
-                                        <form action="{{ route('permission.destroy', $permission->id) }}" method="POST"
-                                            class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm"
-                                                onclick="return confirm('Are you sure you want to delete this permission?')">
-                                                Delete
-                                            </button>
-                                        </form>
+                                        <a href="{{ route('permission.delete', $permission->id) }}"
+                                            class="btn btn-danger btn-sm"><i class="bi bi-trash3-fill"></i></a>
+                                        </a>
                                     </td>
                                 </tr>
                             @empty
@@ -55,10 +49,7 @@
                         </tbody>
                     </table>
 
-                    {{-- Pagination (if using paginate in controller) --}}
-                    <div class="d-flex justify-content-center">
-                        {!! $permissions->links() !!}
-                    </div>
+
                 </div>
             </div>
 

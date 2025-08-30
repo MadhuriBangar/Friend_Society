@@ -21,7 +21,7 @@ class AdminMiddleware
         }
 
         if (auth()->user()->role !== 'admin') {
-            // Logged in but not admin
+          
             return redirect('/')->with('error', 'Access denied');
         }
 

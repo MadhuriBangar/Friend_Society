@@ -83,6 +83,15 @@
                         <span class="text-danger">{{ $message }}</span>
                     @enderror
 
+                    <!-- Phone number -->
+                    <div class="input-field">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" placeholder="Phone Number" name="phone" value="{{ old('phone') }}" />
+                    </div>
+                    @error('phone')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
+
                     <div class="input-field">
                         <i class="fas fa-lock"></i>
                         <input type="password" placeholder="Password" name="password" value="{{ old('password') }}" />
@@ -107,21 +116,7 @@
                         <input type="submit" class="btn" value="Sign up" />
                     </div>
 
-                    {{-- <p class="social-text">Or Sign up with social platforms</p>
-                <div class="social-media">
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-google"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </div> --}}
+
                 </form>
             </div>
         </div>

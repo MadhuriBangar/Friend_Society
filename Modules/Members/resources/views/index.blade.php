@@ -1,5 +1,12 @@
-<x-members::layouts.master>
-    <h1>Hello World</h1>
+@extends('members::layouts.master')
 
-    <p>Module: {!! config('members.name') !!}</p>
-</x-members::layouts.master>
+
+@section('title', 'Member Dashboard')
+@section('pagetitle', 'Member Dashboard')
+@section('member')
+
+
+    @include('admin.layouts.dashboard')
+
+
+@endsection

@@ -10,7 +10,7 @@ use Spatie\Permission\Models\Role;
 class PermissionController extends Controller
 {
     public function index(){
-         $permissions = Permission::paginate(10);
+       $permissions = Permission::all(); 
 return view('admin.role_management.permission.index', compact('permissions'));
     }
 

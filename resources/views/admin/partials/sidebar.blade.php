@@ -4,33 +4,50 @@
 
         <!-- Dashboard -->
         <li class="nav-item">
-            <a class="nav-link">
-                <i class="bi bi-house-door"></i>
+            <a class="nav-link" href="{{ route('dashboard') }}">
+                <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
         </li><!-- End Dashboard Nav -->
 
-        <!-- Member Management -->
+
+        {{-- master settings --}}
         <li class="nav-item">
-            <a class="nav-link collapsed" data-bs-target="#member-nav" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-person"></i><span>Member Management</span><i class="bi bi-chevron-down ms-auto"></i>
+            <a class="nav-link collapsed" data-bs-target="#settings-nav" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-gear"></i><span>Master Settings</span><i class="bi bi-chevron-down ms-auto"> </i>
             </a>
-            <ul id="member-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-circle"></i><span>View Members</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>Add New Member</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>Membership Status</span></a></li>
+            <ul id="settings-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                <li><a href="{{ route('admin.contribution-plans.index') }}"><i class="bi bi-circle"></i><span>
+                            Contribution plans settings</span></a></li>
             </ul>
-        </li><!-- End Member Management Nav -->
+        </li>
+
+        <!-- Settings -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#settings-nav" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-gear"></i><span>Settings</span><i class="bi bi-chevron-down ms-auto"> </i>
+            </a>
+            <ul id="settings-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                <li><a href="{{ route('create.generalSetting') }}"><i class="bi bi-circle"></i><span>General
+                            Settings</span></a></li>
+                <li><a href="{{ route('users.list') }}"><i class="bi bi-circle"></i><span>User Management</span></a>
+                </li>
+                <li><a href="{{ route('role.list') }}"><i class="bi bi-circle"></i><span>Role Management</span></a></li>
+                <li><a href="{{ route('permission.list') }}"><i class="bi bi-circle"></i><span>Permission
+                            Management</span></a></li>
+            </ul>
+        </li><!-- End Settings Nav -->
 
         <!-- Contribution Management -->
         <li class="nav-item">
             <a class="nav-link collapsed" data-bs-target="#contribution-nav" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-wallet"></i><span>Contribution Management</span><i
+                <i class="bi bi-wallet"></i><span> Membership Contribution Management</span><i
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="contribution-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-circle"></i><span>View Contributions</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>Update Contribution Plans</span></a></li>
+                <li><a href="{{ route('admin.contributions.index') }}"><i class="bi bi-circle"></i><span>Add
+                            Contributions</span></a></li>
+
             </ul>
         </li><!-- End Contribution Management Nav -->
 
@@ -58,19 +75,27 @@
             </ul>
         </li><!-- End Financial Transparency Nav -->
 
-        <!-- Settings -->
-        <li class="nav-item">
-            <a class="nav-link collapsed" data-bs-target="#settings-nav" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-gear"></i><span>Settings</span><i class="bi bi-chevron-down ms-auto"></i>
+        {{-- faq --}}
+        {{-- <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#transparency-nav" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-question-circle"></i><span>FAQ</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
-            <ul id="settings-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-circle"></i><span>General Settings</span></a></li>
-                <li><a href=""><i class="bi bi-circle"></i><span>User Management</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>Role Management</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>Permission Management</span></a></li>
+            <ul id="transparency-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                <li><a href="#"><i class="bi bi-question-circle"></i><span>FAQ</span></a></li>
             </ul>
-        </li><!-- End Settings Nav -->
+        </li> --}}
 
+
+        {{-- cms page --}}
+        {{-- <li class="nav-item">
+            <a class="nav-link collapsed" data-bs-target="#transparency-nav" data-bs-toggle="collapse" href="#">
+                <i class="bi-file-text"></i><span>CMS Page </span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="transparency-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                <li><a href="#"><i class="bi-file-earmark-text"></i><span>Terms and conditions</span></a></li>
+                <li><a href="#"><i class="bi-file-check"></i><span>privacy policy</span></a></li>
+            </ul>
+        </li> --}}
     </ul>
 </aside><!-- End Sidebar-->
-><!-- End Sidebar-->
+<!-- End Sidebar-->

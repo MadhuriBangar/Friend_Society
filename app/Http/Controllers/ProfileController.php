@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use App\Models\User;
+
 
 class ProfileController extends Controller
 {
@@ -26,7 +28,28 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
+          $user = $request->user();
+
         $request->user()->fill($request->validated());
+
+     if ($request->hasFile('profile_photo')) {
+        $file = $request->file('profile_photo');
+        $filename = time() . '.' . $file->getClientOriginalExtension();
+
+        // Save in public/upload/profile_photo
+        $file->move(public_path('upload/profile_photo'), $filename);
+
+        // Build path to store in DB
+        $dbPath = 'upload/profile_photo/' . $filename;
+
+        // Delete old file if exists
+        if ($user->profile_photo && file_exists(public_path($user->profile_photo))) {
+            unlink(public_path($user->profile_photo));
+        }
+
+        $user->profile_photo = $dbPath;
+    }
+
 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;

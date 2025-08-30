@@ -25,6 +25,17 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            'phone' => [
+                'required',
+                'digits:10', 
+                Rule::unique(User::class)->ignore($this->user()->id), 
+            ],
+            'profile_photo' => [
+    'nullable',
+    'image',
+    'mimes:jpg,jpeg,png',
+    'max:2048', 
+],
         ];
     }
 }

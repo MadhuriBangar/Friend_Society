@@ -1231,3 +1231,24 @@ h6 {
   font-size: 13px;
   color: #012970;
 }
+
+
+/* ✅ SweetAlert custom toast style */
+.swal2-popup.colored-toast {
+    background-color: #28a745 !important; /* Bootstrap green */
+    color: #fff !important;
+    border-radius: 8px;
+}
+
+.swal2-popup.colored-toast .swal2-title {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+/* ✅ Keep the checkmark visible */
+.swal2-popup.colored-toast .swal2-success-ring,
+.swal2-popup.colored-toast .swal2-success-line-tip,
+.swal2-popup.colored-toast .swal2-success-line-long {
+    border-color: #fff !important;
+}
+

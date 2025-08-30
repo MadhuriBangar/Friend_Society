@@ -3,10 +3,13 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Admin\RoleManagement\PermissionController;
 use App\Http\Controllers\Admin\RoleManagement\RoleController;
+use App\Http\Controllers\Admin\Rolemanagement\UserRoleController;
+use App\Http\Controllers\Admin\Contribution\ContributionController;
+use App\Http\Controllers\Admin\Contribution\ContributionPlanController;
 
+use App\Http\Controllers\Frontend\HomeController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -52,8 +55,48 @@ Route::prefix('permissions')->group(function() {
         Route::get('/{id}/delete', [RoleController::class, 'delete'])->name('role.delete')->middleware('permission:delete role');
         Route::get('/{id}/permissions', [RoleController::class, 'permissionToRole'])->name('role.permissions');
         Route::patch('/{id}/permissions', [RoleController::class, 'updatePermissionToRole'])->name('role.updatePermissions');
+        Route::post('/{role}/toggle-permission', [RoleController::class, 'togglePermission'])
+        ->name('role.togglePermission');
+
+ });
+         // Users Routes
+      Route::prefix('users')->group(function() {
+        Route::get('/', [UserRoleController::class, 'index'])->name('users.list')->middleware('permission:view user');
+        Route::get('/create', [UserRoleController::class, 'create'])->name('user.create')->middleware('permission:create user');
+        Route::post('/', [UserRoleController::class, 'store'])->name('user.store');
+        Route::get('/{id}/edit', [UserRoleController::class, 'edit'])->name('user.edit')->middleware('permission:edit user');
+        Route::patch('/{id}', [UserRoleController::class, 'update'])->name('user.update')->middleware('permission:update user');
+        Route::delete('/{id}/delete', [UserRoleController::class, 'delete'])->name('user.delete')->middleware('permission:delete user');
+    
     });
+
+    Route::prefix('admin/contributions')->group(function () {
+
+    Route::get('/', [ContributionController::class, 'index'])->name('admin.contributions.index');
+    Route::get('/create', [ContributionController::class, 'create'])->name('admin.contributions.create');
+
+    Route::post('/', [ContributionController::class, 'store'])->name('admin.contributions.store');
+
+    Route::get('/{id}/edit', [ContributionController::class, 'edit'])->name('admin.contributions.edit');
+
+    Route::put('/{id}', [ContributionController::class, 'update'])->name('admin.contributions.update');
+
+    Route::delete('/{id}', [ContributionController::class, 'destroy'])->name('admin.contributions.destroy');
+    Route::get('/admin/members/search', [ContributionController::class, 'search'])
+     ->name('admin.members.search');
+
+});
+
+// Contribution Plans
+Route::prefix('admin/contribution-plans')->group(function () {
+    Route::get('/', [ContributionPlanController::class, 'index'])->name('admin.contribution-plans.index');
+    Route::get('/create', [ContributionPlanController::class, 'create'])->name('admin.contribution-plans.create');
+    Route::post('/', [ContributionPlanController::class, 'store'])->name('admin.contribution-plans.store');
+    Route::get('/{id}/edit', [ContributionPlanController::class, 'edit'])->name('admin.contribution-plans.edit');
+    Route::put('/{id}', [ContributionPlanController::class, 'update'])->name('admin.contribution-plans.update');
+    Route::delete('/{id}', [ContributionPlanController::class, 'destroy'])->name('admin.contribution-plans.destroy');
+});
 ////////Home Controller
-Route::get('/', [HomeController::class,'index'])->name('home.index');
+Route::get('/', [HomeController::class,'index'])->name('index');
 Route::get('/password-reset', [HomeController::class,'forgotPassword'])->name('home.forgot.password');
 require __DIR__.'/auth.php';
