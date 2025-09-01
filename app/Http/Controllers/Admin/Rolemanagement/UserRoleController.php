@@ -16,12 +16,12 @@ class UserRoleController extends Controller
      */
   public function index()
 {
-    $users = User::with('roles')
-        ->whereDoesntHave('roles', function ($query) {
-            $query->where('name', 'super-admin');
-        })
-        ->latest()
-        ->get();
+   $users = User::with(['roles', 'contributions'])
+    ->whereDoesntHave('roles', function ($query) {
+        $query->where('name', 'super-admin');
+    })
+    ->latest()
+    ->get();
 
     return view('admin.role_management.user.index', compact('users'));
 }
@@ -123,4 +123,15 @@ class UserRoleController extends Controller
 
         return redirect()->route('users.list')->with('success', 'User deleted successfully!');
     }
+
+    public function history($user_id)
+{
+    $user = User::with('contributions.plan')->findOrFail($user_id);
+
+    // Optionally paginate contributions
+    $contributions = $user->contributions()->with('plan')->latest()->paginate(10);
+
+    return view('admin.role_management.user.history', compact('user', 'contributions'));
+}
+
 }

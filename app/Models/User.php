@@ -49,4 +49,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function contributions()
+{
+    return $this->hasMany(\App\Models\Contribution::class);
+}
+
 }

@@ -10,7 +10,14 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">User</h4>
-                    <a href="{{ route('user.create') }}" class="btn btn-primary btn-sm">+</a>
+                    <div>
+                        <a href="{{ route('admin.contributions.create') }}" class="btn btn-primary btn-sm me-1">
+                            Add Contribution
+                        </a>
+                        <a href="{{ route('user.create') }}" class="btn btn-primary btn-sm">
+                            Add User
+                        </a>
+                    </div>
                 </div>
 
                 <div class="card-body mt-3">
@@ -25,13 +32,15 @@
                                 <th>Email</th>
                                 <th>Roles</th>
                                 <th>Status</th>
+                                <th>Total Contribution</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($users as $user)
                                 <tr>
-                                    <td>{{ $user->id }}</td>
+                                    <td>{{ $loop->iteration }}</td>
+
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->phone }}</td>
                                     <td>{{ $user->email }}</td>
@@ -56,13 +65,26 @@
                                         @endif
                                     </td>
 
-
+                                    <td>{{ $user->contributions->count() }}</td>
                                     <td>
+                                        <a href="{{ route('admin.contributions.create') }}"
+                                            class="btn btn-sm btn-success">
+                                            <i class="bi bi-plus-circle"></i>
+                                        </a>
+
+
                                         <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-warning"><i
                                                 class="bi bi-pencil-square"></i></a>
-                                        <a href="{{ route('user.delete', $user->id) }}" class="btn btn-danger btn-sm"><i
-                                                class="bi bi-trash3-fill"></i></a>
+                                        <a href="{{ route('user.delete', $user->id) }}"
+                                            class="btn btn-danger btn-sm"><i class="bi bi-trash3-fill"></i></a>
                                         </a>
+
+
+                                        <a href="{{ route('user.history', $user->id) }}" class="btn btn-info btn-sm"
+                                            title="View Contribution History">
+                                            <i class="bi bi-card-list"></i>
+                                        </a>
+
                                     </td>
                                 </tr>
                             @empty

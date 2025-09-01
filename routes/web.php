@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RoleManagement\PermissionController;
 use App\Http\Controllers\Admin\RoleManagement\RoleController;
-use App\Http\Controllers\Admin\Rolemanagement\UserRoleController;
+use App\Http\Controllers\Admin\RoleManagement\UserRoleController;
 use App\Http\Controllers\Admin\Contribution\ContributionController;
 use App\Http\Controllers\Admin\Contribution\ContributionPlanController;
 
@@ -67,11 +67,14 @@ Route::prefix('permissions')->group(function() {
         Route::get('/{id}/edit', [UserRoleController::class, 'edit'])->name('user.edit')->middleware('permission:edit user');
         Route::patch('/{id}', [UserRoleController::class, 'update'])->name('user.update')->middleware('permission:update user');
         Route::delete('/{id}/delete', [UserRoleController::class, 'delete'])->name('user.delete')->middleware('permission:delete user');
-    
+    Route::get('/{user_id}/history', [UserRoleController::class, 'history'])
+     ->name('user.history')
+     ->middleware('permission:view user');
+
     });
 
     Route::prefix('admin/contributions')->group(function () {
-
+    
     Route::get('/', [ContributionController::class, 'index'])->name('admin.contributions.index');
     Route::get('/create', [ContributionController::class, 'create'])->name('admin.contributions.create');
 
@@ -84,6 +87,8 @@ Route::prefix('permissions')->group(function() {
     Route::delete('/{id}', [ContributionController::class, 'destroy'])->name('admin.contributions.destroy');
     Route::get('/admin/members/search', [ContributionController::class, 'search'])
      ->name('admin.members.search');
+     Route::get('/{id}', [ContributionController::class, 'show'])->name('admin.contributions.show');
+
 
 });
 

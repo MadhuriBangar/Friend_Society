@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Members\Http\Controllers\MembersController;
+use Modules\Members\Http\Controllers\Contribution\ContributionController;
 
 // Route::middleware(['auth', 'verified'])->group(function () {
 //     Route::resource('members', MembersController::class)->names('members');
@@ -14,6 +15,20 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/member/profile', [MembersController::class, 'updateProfile'])->name('member.profile.update');
     Route::put('/member/password', [MembersController::class, 'updatePassword'])
     ->name('member.password.update');
+
+
+
+    // 👇 Contribution routes for members
+    Route::prefix('member/contributions')->name('member.contributions.')->group(function () {
+        Route::get('/', [ContributionController::class, 'index'])->name('index');
+        Route::get('/create', [ContributionController::class, 'create'])->name('create');
+        Route::post('/', [ContributionController::class, 'store'])->name('store');
+        Route::get('/{id}', [ContributionController::class, 'show'])->name('show');
+        Route::get('/{id}/edit', [ContributionController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [ContributionController::class, 'update'])->name('update');
+        Route::delete('/{id}', [ContributionController::class, 'destroy'])->name('destroy');
+    });
+
 
     });
 

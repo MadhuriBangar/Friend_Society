@@ -17,8 +17,10 @@
                 <i class="bi bi-gear"></i><span>Master Settings</span><i class="bi bi-chevron-down ms-auto"> </i>
             </a>
             <ul id="settings-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="{{ route('admin.contribution-plans.index') }}"><i class="bi bi-circle"></i><span>
-                            Contribution plans settings</span></a></li>
+
+                <li><a href="{{ route('create.generalSetting') }}"><i class="bi bi-circle"></i><span>General
+                            Settings</span></a></li>
+
             </ul>
         </li>
 
@@ -28,8 +30,7 @@
                 <i class="bi bi-gear"></i><span>Settings</span><i class="bi bi-chevron-down ms-auto"> </i>
             </a>
             <ul id="settings-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="{{ route('create.generalSetting') }}"><i class="bi bi-circle"></i><span>General
-                            Settings</span></a></li>
+
                 <li><a href="{{ route('users.list') }}"><i class="bi bi-circle"></i><span>User Management</span></a>
                 </li>
                 <li><a href="{{ route('role.list') }}"><i class="bi bi-circle"></i><span>Role Management</span></a></li>
@@ -45,8 +46,13 @@
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="contribution-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                <li><a href="{{ route('admin.contribution-plans.index') }}"><i class="bi bi-circle"></i><span>
+                            Contribution plans settings</span></a></li>
                 <li><a href="{{ route('admin.contributions.index') }}"><i class="bi bi-circle"></i><span>Add
                             Contributions</span></a></li>
+
+                {{-- <li><a href="#"><i class="bi bi-circle"></i><span>user contribution History</span></a>
+                </li> --}}
 
             </ul>
         </li><!-- End Contribution Management Nav -->
@@ -57,6 +63,7 @@
                 <i class="bi bi-credit-card"></i><span>Loan Management</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="loan-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                <li><a href="#"><i class="bi bi-circle"></i><span>Create Loan Application</span></a></li>
                 <li><a href="#"><i class="bi bi-circle"></i><span>View Loan Applications</span></a></li>
                 <li><a href="#"><i class="bi bi-circle"></i><span>Approve/Reject Loans</span></a></li>
                 <li><a href="#"><i class="bi bi-circle"></i><span>Loan Repayment Status</span></a></li>

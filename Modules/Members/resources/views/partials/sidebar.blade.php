@@ -23,7 +23,13 @@
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="contribution-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-cash-stack"></i><span>Make Contribution</span></a></li>
+                <li>
+                    <a href="{{ route('member.contributions.index') }}">
+                        <i class="bi bi-cash-stack"></i>
+                        <span>Make Contribution</span>
+                    </a>
+                </li>
+
                 <li><a href="#"><i class="bi bi-journal-text"></i><span>My Contribution History</span></a></li>
             </ul>
         </li>
