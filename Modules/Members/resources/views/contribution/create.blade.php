@@ -18,6 +18,10 @@
                 @csrf
                 <div class="row">
                     <div class="mb-3 col-md-6">
+                        <label for="plan_name" class="form-label">Plan Name <span class="text-danger">*</span></label>
+                        <input type="text" id="plan_name" class="form-control" value="{{ $plan->plan_name }}" readonly>
+                    </div>
+                    <div class="mb-3 col-md-6">
                         <label for="month" class="form-label">Month <span class="text-danger">*</span></label>
                         <select name="month" id="month" class="form-select">
                             <option value="">--Select Month--</option>
@@ -31,16 +35,7 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-3 col-md-6">
-                        <label for="year" class="form-label">Year <span class="text-danger">*</span></label>
-                        <input type="number" name="year" id="year" class="form-control"
-                            value="{{ old('year', date('Y')) }}" required>
-                    </div>
-                    @error('year')
-                        <span class="text-danger">{{ $message }}</span>
-                    @enderror
                 </div>
-
 
                 <div class="row">
                     <div class="mb-3 col-md-6">
@@ -51,10 +46,35 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
+                    <div class="mb-3 col-md-6">
+                        <label>Year</label> <span class="text-danger">*</span>
+
+                        <select name="year" id="year" class="form-control" required>
+                            <option value="">-- Select Year --</option>
+                            @php
+                                $currentYear = date('Y');
+                                $startYear = $currentYear - 5;
+                                $endYear = $currentYear + 100;
+                            @endphp
+
+                            @for ($year = $startYear; $year <= $endYear; $year++)
+                                <option value="{{ $year }}" {{ $year == $currentYear ? 'selected' : '' }}>
+                                    {{ $year }}
+                                </option>
+                            @endfor
+                        </select>
+                        @error('year')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
 
 
 
+                    </div>
 
+                </div>
+
+
+                <div class="row">
                     <div class="mb-3 col-md-6">
                         <label for="due_date" class="form-label">Due Date <span class="text-danger">*</span></label>
                         <input type="date" name="due_date" id="due_date" class="form-control"
@@ -63,11 +83,6 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
-
-
-
-                <div class="row">
                     <div class="mb-3 col-md-6">
                         <label for="paid_date" class="form-label">Paid Date <span class="text-danger">*</span></label>
                         <input type="date" name="paid_date" id="paid_date" class="form-control"
@@ -76,7 +91,11 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
+                </div>
 
+
+
+                <div class="row">
                     <div class="mb-3 col-md-6">
                         <label for="penalty_amount" class="form-label">Penalty Amount (₹) <span
                                 class="text-danger">*</span></label>
@@ -110,9 +129,13 @@
                 </select>
 
 
-                <button type="submit" class="btn btn-success text-center">
-                    <i class="bi bi-check-circle"></i> Save Contribution
-                </button>
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-success btn-sm">
+                        <i class="bi bi-check-circle"></i> Save Contribution
+                    </button>
+                </div>
+
+
             </form>
         </div>
     </div>
@@ -145,7 +168,11 @@
                 const safeDay = Math.min(dueDay, maxDay);
                 const dueDate = new Date(yearVal, monthIndex, safeDay);
 
-                $('#due_date').val(dueDate.toISOString().split('T')[0]);
+                // Fix timezone issue (avoid toISOString)
+                const yyyy = dueDate.getFullYear();
+                const mm = String(dueDate.getMonth() + 1).padStart(2, '0');
+                const dd = String(dueDate.getDate()).padStart(2, '0');
+                $('#due_date').val(`${yyyy}-${mm}-${dd}`);
 
                 // Calculate penalty
                 const paidDateStr = $('#paid_date').val();

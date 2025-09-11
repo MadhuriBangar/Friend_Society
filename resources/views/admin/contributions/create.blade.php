@@ -254,4 +254,42 @@
 
         $("input[name='penalty_amount']").val(penalty.toFixed(2));
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        let userSelect = document.getElementById('user_id');
+        let planSelect = document.getElementById('plan_id');
+
+        userSelect.addEventListener('change', function() {
+            let userId = this.value;
+
+            planSelect.innerHTML = '<option value="">Loading...</option>';
+
+            if (userId) {
+                fetch("{{ url('admin/contributions/eligible-plans') }}/" + userId)
+                    .then(response => response.json())
+                    .then(data => {
+                        planSelect.innerHTML = '<option value="">-- Select Plan --</option>';
+                        data.forEach(plan => {
+                            planSelect.innerHTML += `
+                <option value="${plan.id}"
+                    data-amount="${plan.monthly_amount}"
+                    data-due-day="${plan.due_day}"
+                    data-penalty="${plan.penalty_per_day}"
+                    data-grace="${plan.grace_period}"
+                    data-duration="${plan.duration_months ?? ''}"
+                    data-unit="${plan.duration_unit}">
+                    ${plan.plan_name} - ₹${plan.monthly_amount}/${plan.duration_unit}
+                </option>`;
+                        });
+                    })
+                    .catch(err => {
+                        planSelect.innerHTML = '<option value="">Error loading plans</option>';
+                        console.error(err);
+                    });
+
+            } else {
+                planSelect.innerHTML = '<option value="">-- Select Plan --</option>';
+            }
+        });
+    });
 </script>

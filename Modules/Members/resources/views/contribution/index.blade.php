@@ -12,9 +12,6 @@
             </a>
         </div>
         <div class="card-body">
-            @if (session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
 
             <div class="table-responsive">
                 <table class="table table-bordered align-middle">
@@ -52,10 +49,7 @@
                                 </td>
                                 <td>{{ number_format($contribution->penalty_amount, 2) }} ₹</td>
                                 <td class="text-nowrap">
-                                    <a href="{{ route('member.contributions.show', $contribution->id) }}"
-                                        class="btn btn-info btn-sm">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
+
                                     <a href="{{ route('member.contributions.edit', $contribution->id) }}"
                                         class="btn btn-primary btn-sm">
                                         <i class="bi bi-pencil-square"></i>

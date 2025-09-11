@@ -24,7 +24,7 @@
                         @enderror
                     </div>
                     <div class="form-group mb-3">
-                        <label>Duration</label>
+                        <label>Duration(Number)</label>
                         <input type="number" name="duration_months" class="form-control" placeholder="Add Number"
                             value="{{ old('duration_months', $plan->duration_months ?? '') }}">
                         @error('duration_months')

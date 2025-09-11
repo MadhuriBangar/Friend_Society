@@ -36,11 +36,11 @@
     <link href="{{ asset('admin/assets/vendor/datatables/rowReorder.dataTables.css') }}" rel="stylesheet">
     <link href="{{ asset('admin/assets/vendor/datatables/responsive.bootstrap5.css') }}" rel="stylesheet">
     <link href="{{ asset('admin/assets/vendor/datatables/buttons.bootstrap5.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('admin/assets/vendor/select2/select2.min.css') }}" rel="stylesheet">
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 
-    <script src="{{ asset('admin/assets/vendor/sweet-alert/sweetalert2@11.js') }}"></script>
+
 </head>
 
 
@@ -166,7 +166,7 @@
     <script src="{{ asset('admin/assets/vendor/datatables/jszip.min.js') }}"></script>
     <script src="{{ asset('admin/assets/vendor/datatables/pdfmake.min.js') }}"></script>
     <script src="{{ asset('admin/assets/vendor/datatables/vfs_fonts.js') }}"></script>
-    <script src="{{ asset('admin/assets/vendor/select2/select2.min.js') }}"></script>
+
 
     <!-- Template Main JS File -->
     <script src="{{ asset('admin/assets/js/main.js') }}"></script>

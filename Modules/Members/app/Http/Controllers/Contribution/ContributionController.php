@@ -8,6 +8,10 @@ use App\Models\Contribution;
 use App\Models\contribution_plans;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use App\Mail\ContributionReceiptMail;
+use Illuminate\Support\Facades\Mail;
+ use Illuminate\Support\Facades\Log; 
+
 
 class ContributionController extends Controller
 {
@@ -29,24 +33,45 @@ class ContributionController extends Controller
      */
     public function create()
     {
-        $plan = contribution_plans::findOrFail(1);
+        $plan1 = contribution_plans::findOrFail(1);
+        $plan2 = contribution_plans::findOrFail(2);
 
-    return view('members::contribution.create', compact('plan'));
+        // ✅ Count contributions in Plan 1
+        $plan1Count = Contribution::where('user_id', Auth::id())
+            ->where('plan_id', $plan1->id)
+            ->count();
+
+        if ($plan1Count >= $plan1->duration_months) {
+            $plan = $plan2;
+        } else {
+            $plan = $plan1;
+        }
+
+        return view('members::contribution.create', compact('plan'));
     }
 
     /**
      * Store a new contribution
      */
-  public function store(Request $request)
+   public function store(Request $request)
 {
     $request->validate([
-        'amount'    => 'required|numeric|min:0',
         'month'     => 'required|integer|between:1,12',
         'year'      => 'required|integer',
         'paid_date' => 'nullable|date',
     ]);
 
-    // Check if contribution for this month & year already exists for this user
+    $plan1 = contribution_plans::findOrFail(1);
+    $plan2 = contribution_plans::findOrFail(2);
+
+    // ✅ Decide which plan user is in
+    $plan1Count = Contribution::where('user_id', Auth::id())
+        ->where('plan_id', $plan1->id)
+        ->count();
+
+    $plan = $plan1Count >= $plan1->duration_months ? $plan2 : $plan1;
+
+    // ✅ Check duplicate contribution
     $exists = Contribution::where('user_id', Auth::id())
         ->where('month', $request->month)
         ->where('year', $request->year)
@@ -58,10 +83,11 @@ class ContributionController extends Controller
             ->withErrors(['month' => 'Contribution for this month and year already exists.']);
     }
 
-    $plan = contribution_plans::findOrFail(1); 
-
+    // ✅ Calculate due date
     $monthDate = Carbon::create($request->year, $request->month, 1);
-    $dueDate = $monthDate->copy()->day(min($plan->due_day, $monthDate->daysInMonth));
+    $dueDate = $monthDate->copy()->day(
+        min($plan->due_day, $monthDate->daysInMonth)
+    );
 
     $penalty = 0;
     $status = 'pending';
@@ -71,7 +97,7 @@ class ContributionController extends Controller
         $graceDate = $dueDate->copy()->addDays($plan->grace_period);
 
         if ($paidDate->gt($graceDate)) {
-            $daysLate = $paidDate->diffInDays($graceDate);
+            $daysLate = $graceDate->diffInDays($paidDate);
             $penalty = $daysLate * $plan->penalty_per_day;
             $status = 'late';
         } else {
@@ -79,7 +105,8 @@ class ContributionController extends Controller
         }
     }
 
-    Contribution::create([
+    // ✅ Save contribution
+    $contribution = Contribution::create([
         'user_id'        => Auth::id(),
         'plan_id'        => $plan->id,
         'amount'         => $plan->monthly_amount,
@@ -91,8 +118,15 @@ class ContributionController extends Controller
         'penalty_amount' => max(0, $penalty),
     ]);
 
+    // ✅ Send email receipt
+    try {
+        Mail::to(Auth::user()->email)->send(new ContributionReceiptMail($contribution));
+    } catch (\Exception $e) {
+        Log::error('Contribution receipt mail failed: ' . $e->getMessage());
+    }
+
     return redirect()->route('member.contributions.index')
-        ->with('success', 'Contribution added successfully.');
+        ->with('success', 'Contribution added successfully. A receipt has been sent to your email.');
 }
 
 
@@ -110,9 +144,11 @@ class ContributionController extends Controller
      */
     public function edit($id)
     {
-        $contribution = Contribution::where('user_id', Auth::id())->findOrFail($id);
-        $plans = contribution_plans::where('status', 'active')->get();
-        return view('members::contribution.edit', compact('contribution', 'plans'));
+        $contribution = Contribution::where('user_id', Auth::id())
+            ->with('plan')
+            ->findOrFail($id);
+
+        return view('members::contribution.edit', compact('contribution'));
     }
 
     /**
@@ -176,5 +212,22 @@ class ContributionController extends Controller
 
         return redirect()->route('member.contributions.index')
             ->with('success', 'Contribution deleted successfully.');
+    }
+
+
+    // history 
+    public function history()
+    {
+        $user = Auth::user();
+
+        // Get contributions grouped by plan
+        $contributions = Contribution::with('plan')
+            ->where('user_id', $user->id)
+            ->orderBy('year', 'desc')
+            ->orderBy('month', 'desc')
+            ->get()
+            ->groupBy('plan.plan_name'); 
+return view('members::contribution.history', compact('contributions'));
+
     }
 }

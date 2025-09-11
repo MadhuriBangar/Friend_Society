@@ -36,9 +36,18 @@
                                         <a href="{{ route('permission.edit', $permission->id) }}"
                                             class="btn btn-warning btn-sm"><i class="bi bi-pencil-square"></i></a>
 
-                                        <a href="{{ route('permission.delete', $permission->id) }}"
-                                            class="btn btn-danger btn-sm"><i class="bi bi-trash3-fill"></i></a>
+                                        <a href="javascript:void(0);" class="btn btn-danger btn-sm delete-permission"
+                                            data-id="{{ $permission->id }}">
+                                            <i class="bi bi-trash3-fill"></i>
                                         </a>
+
+                                        <!-- Hidden form for delete -->
+                                        <form id="delete-form-{{ $permission->id }}"
+                                            action="{{ route('permission.delete', $permission->id) }}" method="POST"
+                                            style="display: none;">
+                                            @csrf
+                                            @method('DELETE')
+                                        </form>
                                     </td>
                                 </tr>
                             @empty
@@ -58,3 +67,28 @@
 </div>
 
 @endsection
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const deleteButtons = document.querySelectorAll('.delete-permission');
+
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const id = this.dataset.id;
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('delete-form-' + id).submit();
+                    }
+                });
+            });
+        });
+    });
+</script>

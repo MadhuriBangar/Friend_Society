@@ -40,6 +40,8 @@
     <link href="{{ asset('admin/assets/vendor/datatables/dataTables.bootstrap5.css') }}" rel="stylesheet">
     <link href="{{ asset('admin/assets/vendor/datatables/rowReorder.dataTables.css') }}" rel="stylesheet">
     <link href="{{ asset('admin/assets/vendor/datatables/responsive.bootstrap5.css') }}" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
@@ -51,6 +53,7 @@
 <body>
     <!-------Falsh success message--------->
     <div class="container my-3">
+        {{-- Success Alert --}}
         @if (session('success'))
             <script>
                 const Toast = Swal.mixin({
@@ -73,7 +76,32 @@
                 })();
             </script>
         @endif
+
+        {{-- Error Alert --}}
+        @if (session('error'))
+            <script>
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-right',
+                    iconColor: 'white',
+                    customClass: {
+                        popup: 'colored-toast',
+                    },
+                    showConfirmButton: false,
+                    timer: 1500,
+                    timerProgressBar: true,
+                });
+
+                (async () => {
+                    await Toast.fire({
+                        icon: 'error',
+                        title: '{{ session('error') }}',
+                    });
+                })();
+            </script>
+        @endif
     </div>
+
 
 
     <!-- ======= Header ======= -->
@@ -134,6 +162,7 @@
     <!-- Template Main JS File -->
     <script src="{{ asset('admin/assets/js/main.js') }}"></script>
     <script src="{{ asset('admin/assets/js/datatable.js') }}"></script>
+
 
 
 </body>

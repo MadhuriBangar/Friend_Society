@@ -17,7 +17,7 @@
                     <th>ID</th>
                     <th>Plan Name</th>
                     <th>Amount</th>
-                    <th>Duration</th>
+                    <th>Duration(Number)</th>
                     <th>Due Day of Month</th>
                     <th>Grace Period</th>
                     <th>Penalty/Day</th>
@@ -41,12 +41,17 @@
                         <td>
                             <a href="{{ route('admin.contribution-plans.edit', $plan->id) }}"
                                 class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i></a>
-                            <form action="{{ route('admin.contribution-plans.destroy', $plan->id) }}" method="POST"
-                                style="display:inline;">
-                                @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this plan?')"><i
-                                        class="bi bi-trash3-fill"></i></button>
+
+                            <!-- Hidden delete form -->
+                            <form id="delete-form-{{ $plan->id }}"
+                                action="{{ route('admin.contribution-plans.destroy', $plan->id) }}" method="POST"
+                                style="display:none;">
+                                @csrf
+                                @method('DELETE')
                             </form>
+                            <button class="btn btn-sm btn-danger delete-plan" data-id="{{ $plan->id }}">
+                                <i class="bi bi-trash3-fill"></i>
+                            </button>
                         </td>
                     </tr>
                 @endforeach
@@ -55,3 +60,28 @@
     </div>
 </div>
 @endsection
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const deleteButtons = document.querySelectorAll('.delete-plan');
+
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const id = this.dataset.id;
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This action cannot be undone!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('delete-form-' + id).submit();
+                    }
+                });
+            });
+        });
+    });
+</script>

@@ -10,9 +10,6 @@
         <a href="{{ route('admin.contributions.create') }}" class="btn btn-success float-end">Add Contribution</a>
     </div>
     <div class="card-body">
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
 
         <div class="row">
             <div class="col-md-6">

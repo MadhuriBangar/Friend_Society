@@ -16,12 +16,15 @@ class UserRoleController extends Controller
      */
   public function index()
 {
-   $users = User::with(['roles', 'contributions'])
+   $users = User::with(['roles', 'contributions', 'loanApplications' => function ($q) {
+        $q->where('status', 'Approved');
+    }])
     ->whereDoesntHave('roles', function ($query) {
         $query->where('name', 'super-admin');
     })
     ->latest()
-    ->get();
+    ->paginate(10); // <-- remove ->get() here
+
 
     return view('admin.role_management.user.index', compact('users'));
 }

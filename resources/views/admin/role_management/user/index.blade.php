@@ -33,6 +33,7 @@
                                 <th>Roles</th>
                                 <th>Status</th>
                                 <th>Total Contribution</th>
+                                <th>Active Loans</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -66,18 +67,26 @@
                                     </td>
 
                                     <td>{{ $user->contributions->count() }}</td>
+                                    <td>{{ $user->loanApplications->count() }}</td>
+
                                     <td>
-                                        <a href="{{ route('admin.contributions.create') }}"
+                                        {{-- <a href="{{ route('admin.contributions.create') }}"
                                             class="btn btn-sm btn-success">
                                             <i class="bi bi-plus-circle"></i>
-                                        </a>
+                                        </a> --}}
 
 
                                         <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-warning"><i
                                                 class="bi bi-pencil-square"></i></a>
-                                        <a href="{{ route('user.delete', $user->id) }}"
-                                            class="btn btn-danger btn-sm"><i class="bi bi-trash3-fill"></i></a>
-                                        </a>
+                                        <form action="{{ route('user.delete', $user->id) }}" method="POST"
+                                            class="d-inline delete-form">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-trash3-fill"></i>
+                                            </button>
+                                        </form>
+
 
 
                                         <a href="{{ route('user.history', $user->id) }}" class="btn btn-info btn-sm"
@@ -102,6 +111,7 @@
 </div>
 
 @endsection
+
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         document.querySelectorAll(".delete-btn").forEach(button => {

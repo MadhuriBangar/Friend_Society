@@ -20,6 +20,7 @@
 
                 <li><a href="{{ route('create.generalSetting') }}"><i class="bi bi-circle"></i><span>General
                             Settings</span></a></li>
+                <li><a href="#"><i class="bi bi-circle"></i><span>Society Terms and Condtions</span></a></li>
 
             </ul>
         </li>
@@ -63,9 +64,19 @@
                 <i class="bi bi-credit-card"></i><span>Loan Management</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="loan-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-circle"></i><span>Create Loan Application</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>View Loan Applications</span></a></li>
-                <li><a href="#"><i class="bi bi-circle"></i><span>Approve/Reject Loans</span></a></li>
+                <li><a href="{{ route('loan-settings.index') }}"><i class="bi bi-circle"></i><span>Loan
+                            settings</span></a></li>
+                <li><a href="{{ route('loan-purposes.index') }}"><i class="bi bi-circle"></i><span>Loan pupose
+                            settings</span></a></li>
+                <li><a href="{{ route('loan-application.index') }}"><i class="bi bi-circle"></i><span>Create Loan
+                            Application</span></a></li>
+
+                <li>
+                    <a href="{{ route('loan-application.approvals.index') }}">
+                        <i class="bi bi-circle"></i><span>Approve/Reject Loans</span>
+                    </a>
+                </li>
+
                 <li><a href="#"><i class="bi bi-circle"></i><span>Loan Repayment Status</span></a></li>
             </ul>
         </li><!-- End Loan Management Nav -->
@@ -77,7 +88,15 @@
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="transparency-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-circle"></i><span>View Monthly Statements</span></a></li>
+                <li><a href="{{ route('admin.contributions.monthly-statement') }}"><i
+                            class="bi bi-circle"></i><span>View Monthly Contribution</span></a></li>
+                <li>
+                    <a href="{{ route('loan.monthly') }}">
+                        <i class="bi bi-circle"></i>
+                        <span>View Monthly Loan</span>
+                    </a>
+                </li>
+
                 <li><a href="#"><i class="bi bi-circle"></i><span>Audit Logs</span></a></li>
             </ul>
         </li><!-- End Financial Transparency Nav -->

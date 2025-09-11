@@ -15,9 +15,10 @@
                         <span class="text-danger">{{ $message }}</span>
                     @enderror
 
-                    <div class="input-field">
+                    <div class="input-field password-field">
                         <i class="fas fa-lock"></i>
                         <input type="password" placeholder="Password" name="password" value="{{ old('password') }}" />
+                        <i class="fas fa-eye toggle-password"></i>
                     </div>
                     @error('password')
                         <span class="text-danger">{{ $message }}</span>
@@ -152,3 +153,23 @@
     </div>
 
 @endsection
+<script>
+    document.querySelectorAll('.toggle-password').forEach(function(el) {
+        el.addEventListener('click', function() {
+            // Find the closest parent with class 'password-field'
+            const passwordField = this.closest('.password-field');
+            // Get the input inside it
+            const passwordInput = passwordField.querySelector('input');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                this.classList.remove('fa-eye');
+                this.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                this.classList.remove('fa-eye-slash');
+                this.classList.add('fa-eye');
+            }
+        });
+    });
+</script>

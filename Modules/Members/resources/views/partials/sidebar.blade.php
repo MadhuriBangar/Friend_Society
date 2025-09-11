@@ -30,7 +30,8 @@
                     </a>
                 </li>
 
-                <li><a href="#"><i class="bi bi-journal-text"></i><span>My Contribution History</span></a></li>
+                <li><a href="{{ route('member.contributions.history') }}"><i class="bi bi-journal-text"></i><span>My
+                            Contribution History</span></a></li>
             </ul>
         </li>
 
@@ -42,8 +43,14 @@
                 <i class="bi bi-bank"></i><span>Loans</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="loan-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                <li><a href="#"><i class="bi bi-bank"></i><span>Apply for Loan</span></a></li>
-                <li><a href="#"><i class="bi bi-graph-up"></i><span>My Loan Status</span></a></li>
+                <li>
+                    <a href="{{ route('member.loan.index') }}">
+                        <i class="bi bi-bank"></i>
+                        <span>Apply for Loan</span>
+                    </a>
+                </li>
+
+
                 <li><a href="#"><i class="bi bi-cash-coin"></i><span>Loan Repayment</span></a></li>
             </ul>
         </li>

@@ -8,6 +8,10 @@ use App\Http\Controllers\Admin\RoleManagement\RoleController;
 use App\Http\Controllers\Admin\RoleManagement\UserRoleController;
 use App\Http\Controllers\Admin\Contribution\ContributionController;
 use App\Http\Controllers\Admin\Contribution\ContributionPlanController;
+use App\Http\Controllers\Admin\LoanManagement\LoanSettingController;
+use App\Http\Controllers\Admin\LoanManagement\LoanApplicationController;
+use App\Http\Controllers\Admin\LoanManagement\LoanPurposeController;
+use App\Http\Controllers\Admin\LoanManagement\LoanApprovalController;
 
 use App\Http\Controllers\Frontend\HomeController;
 
@@ -41,7 +45,7 @@ Route::prefix('permissions')->group(function() {
         Route::post('/', [PermissionController::class, 'store'])->name('permission.store');
         Route::get('/{id}/edit', [PermissionController::class, 'edit'])->name('permission.edit')->middleware('permission:edit permission');
         Route::patch('/{id}', [PermissionController::class, 'update'])->name('permission.update')->middleware('permission:update permission');
-        Route::get('/{id}/delete', [PermissionController::class, 'delete'])->name('permission.delete')->middleware('permission:delete permission');
+        Route::delete('/{id}/delete', [PermissionController::class, 'delete'])->name('permission.delete')->middleware('permission:delete permission');
     });
 
 
@@ -73,24 +77,33 @@ Route::prefix('permissions')->group(function() {
 
     });
 
-    Route::prefix('admin/contributions')->group(function () {
-    
+   Route::prefix('admin/contributions')->group(function () {
+
     Route::get('/', [ContributionController::class, 'index'])->name('admin.contributions.index');
     Route::get('/create', [ContributionController::class, 'create'])->name('admin.contributions.create');
-
     Route::post('/', [ContributionController::class, 'store'])->name('admin.contributions.store');
 
+    Route::get('/monthly-statement', [ContributionController::class, 'monthlyStatement'])
+        ->name('admin.contributions.monthly-statement');
+
+    Route::get('/eligible-plans/{user}', [ContributionController::class, 'eligiblePlans'])
+        ->name('admin.contributions.eligiblePlans');
+
     Route::get('/{id}/edit', [ContributionController::class, 'edit'])->name('admin.contributions.edit');
-
     Route::put('/{id}', [ContributionController::class, 'update'])->name('admin.contributions.update');
-
     Route::delete('/{id}', [ContributionController::class, 'destroy'])->name('admin.contributions.destroy');
+
+    Route::get('/{id}', [ContributionController::class, 'show'])->name('admin.contributions.show');
+
+    Route::get('/view/{id}', [ContributionController::class, 'view'])
+        ->name('admin.contributions.view');
+    Route::get('/monthly-statement/export', [ContributionController::class, 'exportMonthlyStatement'])
+    ->name('admin.contributions.monthly-statement.export');
+
     Route::get('/admin/members/search', [ContributionController::class, 'search'])
-     ->name('admin.members.search');
-     Route::get('/{id}', [ContributionController::class, 'show'])->name('admin.contributions.show');
-
-
+         ->name('admin.members.search');
 });
+
 
 // Contribution Plans
 Route::prefix('admin/contribution-plans')->group(function () {
@@ -101,6 +114,58 @@ Route::prefix('admin/contribution-plans')->group(function () {
     Route::put('/{id}', [ContributionPlanController::class, 'update'])->name('admin.contribution-plans.update');
     Route::delete('/{id}', [ContributionPlanController::class, 'destroy'])->name('admin.contribution-plans.destroy');
 });
+
+
+
+     Route::prefix('loan-settings')->group(function () {
+        Route::get('/', [LoanSettingController::class, 'index'])->name('loan-settings.index');
+        Route::get('/create', [LoanSettingController::class, 'create'])->name('loan-settings.create');
+        Route::post('/', [LoanSettingController::class, 'store'])->name('loan-settings.store');
+        Route::get('/{id}/edit', [LoanSettingController::class, 'edit'])->name('loan-settings.edit');
+        Route::put('/{id}', [LoanSettingController::class, 'update'])->name('loan-settings.update');
+        Route::delete('/{id}', [LoanSettingController::class, 'destroy'])->name('loan-settings.destroy');
+    });
+
+    Route::prefix('loan-application')->group(function () {
+    Route::get('/', [LoanApplicationController::class, 'index'])->name('loan-application.index');
+    Route::get('/create', [LoanApplicationController::class, 'create'])->name('loan-application.create');
+    Route::post('/store', [LoanApplicationController::class, 'store'])->name('loan-application.store');
+    Route::get('/{loanApplication}/edit', [LoanApplicationController::class, 'edit'])->name('loan-application.edit');
+    Route::put('/{loanApplication}', [LoanApplicationController::class, 'update'])->name('loan-application.update');
+    Route::delete('/{loanApplication}', [LoanApplicationController::class, 'destroy'])->name('loan-application.destroy');
+    Route::get('/member-info/{id}', [LoanApplicationController::class, 'getMemberInfo']);
+    Route::get('/check-eligibility/{user}', [LoanApplicationController::class, 'checkEligibility']);
+   Route::get('/{loanApplication}/download-invoice', [LoanApplicationController::class, 'downloadInvoice'])
+        ->name('loan-application.download-invoice');
+    Route::get('/monthly', [LoanApplicationController::class, 'monthlyLoan'])->name('loan.monthly');
+});
+
+// Loan Purposes
+Route::prefix('loan-purposes')->group(function () {
+    Route::get('/', [LoanPurposeController::class, 'index'])->name('loan-purposes.index');
+    Route::get('/create', [LoanPurposeController::class, 'create'])->name('loan-purposes.create');
+    Route::post('/', [LoanPurposeController::class, 'store'])->name('loan-purposes.store');
+    Route::get('/{loanPurpose}/edit', [LoanPurposeController::class, 'edit'])->name('loan-purposes.edit');
+    Route::put('/{loanPurpose}', [LoanPurposeController::class, 'update'])->name('loan-purposes.update');
+    Route::delete('/{loanPurpose}', [LoanPurposeController::class, 'destroy'])->name('loan-purposes.destroy');
+});
+
+
+///loan approvals 
+Route::prefix('loan-applications')->name('loan-application.')->group(function () {
+    Route::get('approvals', [LoanApprovalController::class, 'index'])->name('approvals.index');
+    Route::get('{id}/review', [LoanApprovalController::class, 'review'])->name('review');
+    Route::post('{id}/approve-final', [LoanApprovalController::class, 'approveFinal'])->name('approve-final');
+    Route::post('{id}/reject', [LoanApprovalController::class, 'reject'])->name('reject');
+    Route::get('/{loanApplication}/invoice-modal',[LoanApplicationController::class, 'downloadInvoice'])->name('invoice-modal');
+    Route::get('/{loanApplication}', [LoanApplicationController::class, 'show'])->name('show');
+    Route::get('/{id}/check-limit', [LoanApprovalController::class, 'checkLimit'])
+    ->name('check-limit');
+
+});
+
+
+
 ////////Home Controller
 Route::get('/', [HomeController::class,'index'])->name('index');
 Route::get('/password-reset', [HomeController::class,'forgotPassword'])->name('home.forgot.password');

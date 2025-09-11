@@ -2,7 +2,7 @@
 
 @section('title', 'Roles')
 @section('admin')
-@section('pagetitle', __('messages.Role'))
+@section('pagetitle', __('Edit Role'))
 
 <div class="container mt-5">
     <div class="row">
@@ -10,7 +10,7 @@
             <div class="card mt-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">Edit Role</h4>
-                    <a href="{{ route('role.list') }}" class="btn btn-primary btn-sm">{{ __('messages.Back') }}</a>
+                    <a href="{{ route('role.list') }}" class="btn btn-primary btn-sm">Back</a>
                 </div>
                 <div class="card-body mt-3">
                     <form action="{{ route('role.update', $role->id) }}" method="POST">

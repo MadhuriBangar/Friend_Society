@@ -54,4 +54,11 @@ class User extends Authenticatable
     return $this->hasMany(\App\Models\Contribution::class);
 }
 
+
+public function loanApplications()
+{
+    return $this->hasMany(LoanApplication::class, 'user_id');
+}
+
+
 }

@@ -439,3 +439,24 @@ form.sign-in-form {
   .colored-toast .swal2-html-container {
     color: white;
   }
+
+  /* password frontned */
+  .password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 2.5rem; /* space for the eye icon */
+    box-sizing: border-box;
+}
+
+.password-field .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px; /* distance from the right edge */
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+}

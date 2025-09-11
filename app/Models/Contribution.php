@@ -19,6 +19,11 @@ class Contribution extends Model
         'penalty_amount',
         'status',
     ];
+    protected $casts = [
+    'due_date' => 'date',
+    'paid_date' => 'date',
+];
+
 
       public function user()
     {
